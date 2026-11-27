@@ -13,18 +13,23 @@ import java.util.Map;
 public class LaboratorioService {
 
     private final PacienteDAO pacienteDAO;
+    private final OrdenDAO ordenDAO;
 
     public LaboratorioService() {
-        this(new PacienteDAO());
+        this(new PacienteDAO(), new OrdenDAO());
     }
 
     @org.springframework.beans.factory.annotation.Autowired
     public LaboratorioService(PacienteDAO pacienteDAO) {
+        this(pacienteDAO, new OrdenDAO());
+    }
+    @org.springframework.beans.factory.annotation.Autowired
+    public LaboratorioService(PacienteDAO pacienteDAO, OrdenDAO ordenDAO) {
         this.pacienteDAO = java.util.Objects.requireNonNull(pacienteDAO, "pacienteDAO");
+        this.ordenDAO = java.util.Objects.requireNonNull(ordenDAO, "ordenDAO");
     }
     private MedicoDAO medicoDAO = new MedicoDAO();
     private TecnicoDAO tecnicoDAO = new TecnicoDAO();
-    private OrdenDAO ordenDAO = new OrdenDAO();
     private TomaDAO tomaDAO = new TomaDAO();
     private ResultadoDAO resultadoDAO = new ResultadoDAO();
     private NotificationService notifier = new NotificationService();
@@ -45,6 +50,9 @@ public class LaboratorioService {
     public int registrarMedico(Medico m) throws Exception { return medicoDAO.registrarMedico(m); }
     public int registrarTecnico(Tecnico t) throws Exception { return tecnicoDAO.registrarTecnico(t); }
     public int registrarOrden(int idPaciente, int idMedico, String tipoExamen) throws Exception { return ordenDAO.registrarOrden(idPaciente, idMedico, tipoExamen); }
+    public boolean existePacienteParaOrden(int id) { return ordenDAO.existePaciente(id); }
+    public boolean existeMedicoParaOrden(int id) { return ordenDAO.existeMedico(id); }
+    public List<Map<String, Object>> listarOrdenes() { return ordenDAO.listarOrdenes(); }
     public int registrarToma(int idOrden, String tipo, int idTecnico) throws Exception { return tomaDAO.registrarToma(idOrden, tipo, idTecnico); }
     public int registrarResultado(int idOrden, String desc, String vals) throws Exception { return resultadoDAO.registrarResultado(idOrden, desc, vals); }
     public ResultadoLaboratorio obtenerResultadoPorId(int id) throws Exception { return resultadoDAO.obtenerResultadoPorId(id); }

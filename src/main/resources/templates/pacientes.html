@@ -7,7 +7,7 @@
     <script defer th:src="@{/js/pacientes.js}"></script>
 </head>
 <body>
-<header><a th:href="@{/pacientes}" class="marca">SISOL <span>Laboratorio</span></a><span>Gestión de pacientes</span></header>
+<header><a th:href="@{/pacientes}" class="marca">SISOL <span>Laboratorio</span></a><nav aria-label="Módulos"><a href="/ordenes" style="margin-left:12px;color:#fff">Órdenes de laboratorio</a></nav></header>
 <main id="pacientes-app" th:attr="data-api=@{/api/pacientes},data-id-edicion=${idEdicion}">
     <div class="encabezado"><p class="etiqueta">ATENCIÓN AL PACIENTE</p><h1>Pacientes</h1><p>Administra los datos del paciente sin salir del listado.</p></div>
     <noscript><p class="mensaje error">Activa JavaScript para agregar, editar o eliminar pacientes.</p></noscript>
