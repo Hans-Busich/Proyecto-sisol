@@ -19,7 +19,6 @@ public class LaboratorioService {
         this(new PacienteDAO(), new OrdenDAO());
     }
 
-    @org.springframework.beans.factory.annotation.Autowired
     public LaboratorioService(PacienteDAO pacienteDAO) {
         this(pacienteDAO, new OrdenDAO());
     }
